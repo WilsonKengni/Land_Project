@@ -1,0 +1,12 @@
+ 'TF1123456',
+      'Ngono Claire',
+      '1985-07-12',
+      '102345678',
+      'Quartier Essos, Yaoundé',
+      500.75,
+      'Essos, Yaoundé',
+      'Centre',
+      'Mfoundi',
+      'Youndé 1er',
+      11.5175,
+      3.848

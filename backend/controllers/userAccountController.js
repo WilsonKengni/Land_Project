@@ -66,15 +66,15 @@ const deleteUserAccount = async (req, res) => {
 const login = async (req, res) => {
   const { e_mail, password } = req.body;
   const result = await userAccModel.getUserByEmail(e_mail);
-  if (!result) return res.status(401).json({ message: 'email not found' });
+  if (!result) return res.status(401).json({ message: 'email non trouvé' });
 
-  if (!(password === result.password))
-    return res.status(401).json({ messasge: 'Invalid password ' });
+  if (!(password == result.password))
+    return res.status(401).json({ message: 'mot de passe invalide' });
 
   const token = jwt.sign({ name: result.name }, process.env.JWT_KEY, {
     expiresIn: '1h',
   });
-  if (!token) res.json({ Error: 'token cannot be create' });
+  if (!token) res.json({ message: 'impossible de générer le token' });
   res.status(200).json({ token: token });
 };
 
