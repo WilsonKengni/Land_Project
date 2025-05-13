@@ -1,43 +1,43 @@
-const titreFoncierModel = require('../models/titreFoncierModel');
+const titreFoncierModel = require("../models/titreFoncierModel");
 
 const addTitreFoncier = async (req, res) => {
-    try {
-        const {
-  numero_titre,
-  nom_proprietaire,
-  date_naissance,
-  cni_proprietaire,
-  adresse_proprietaire,
-  superficie,
-  localisation,
-  region,
-  departement,
-  arrondissement,
-  latitude,
-  longitude,
-  reference_cadastrale
-        } = req.body;
-        const result = await titreFoncierModel.add(
-  numero_titre,
-  nom_proprietaire,
-  date_naissance,
-  cni_proprietaire,
-  adresse_proprietaire,
-  superficie,
-  localisation,
-  region,
-  departement,
-  arrondissement,
-  latitude,
-  longitude,
-  reference_cadastrale
-        );
+  try {
+    const {
+      numero_titre,
+      nom_proprietaire,
+      date_naissance,
+      cni_proprietaire,
+      adresse_proprietaire,
+      superficie,
+      localisation,
+      region,
+      departement,
+      arrondissement,
+      latitude,
+      longitude,
+      reference_cadastrale,
+    } = req.body;
+    const result = await titreFoncierModel.add(
+      numero_titre,
+      nom_proprietaire,
+      date_naissance,
+      cni_proprietaire,
+      adresse_proprietaire,
+      superficie,
+      localisation,
+      region,
+      departement,
+      arrondissement,
+      latitude,
+      longitude,
+      reference_cadastrale
+    );
 
-        res.status(201).json(result.rows[0]);
-    } catch (error) {
-        res.status(500).json({ Error: error.message });
-    }
-}
+    res.status(201).json(result.rows[0]);
+  } catch (error) {
+    res.status(500).json({ Error: error.message });
+  }
+};
 
 const getAllTitreFoncier = async (req, res) => {
   try {
@@ -50,9 +50,8 @@ const getAllTitreFoncier = async (req, res) => {
 
 const getTitreFoncierByNum = async (req, res) => {
   try {
-    const numero_titre  = req.params.Num;
+    const numero_titre = req.params.Num;
     const result = await titreFoncierModel.getByNum(numero_titre);
-    if(!result) return res.status(401).json({ message: "aucun terrain n'a été trouvé" })
     res.status(201).json(result.rows[0]);
   } catch (error) {
     res.status(500).json({ Error: error.message });
