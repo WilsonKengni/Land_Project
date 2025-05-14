@@ -6,7 +6,11 @@
 }
 .myimg
 {
+    height: 200px;
+    width: 200px;
+    justify-content: center;
     align-items: center;
+    
 }
 
 .btnContainer
@@ -18,6 +22,7 @@
 .container
 {
     max-width: 550px !important;
+    
 }
 
 .btn
@@ -68,4 +73,42 @@
 .home_btn_div button:hover
 {
     background-color: rgb(48, 47, 47);
+}
+
+ul {
+    justify-content: center;
+    align-items: center;
+    display:inline;
+}
+
+li {
+    
+    list-style: none;
+    color: rgb(8, 8, 8);
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+.NotaireCont {
+    display: flex;
+    flex-direction: row;
+
+}
+
+.NotaireCont li {
+    display: flex;
+    flex-direction: row;
+}
+
+.NotaireCont:hover{
+    background-color: rgb(231, 231, 231);
+    
+}
+
+.NotaireCont li img {
+    margin-right: 15px;
+}
+
+.GeometreCont {
+    border-radius: 20px;
 }

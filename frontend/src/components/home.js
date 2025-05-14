@@ -1,9 +1,16 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router-dom";
+import SignUpForm from "./signUpForm";
+import LoginForm$ from "../components/loginForm";
 import home from "../images/home.jpg";
 import "../components/loginForm";
+import LoginForm from "../components/loginForm";
+import GeometreInfo from "./Info_Geometres"
 
 const Home = function() {
-
+    const SignUpNavigate = useNavigate();
+    const LoginNavigate = useNavigate();
 
     return(
         <>
@@ -17,8 +24,8 @@ const Home = function() {
                     </p>
                 </div>
                 <div className="home_btn_div "> 
-                    <button >Se connecter</button>
-                    <button > Créer un compte </button>
+                    <button onClick={() => LoginNavigate('/Geometres')}>Se connecter</button>
+                    <button onClick={() => SignUpNavigate('/Notaires')}> Créer un compte </button>
                 </div>
                 
             </div>

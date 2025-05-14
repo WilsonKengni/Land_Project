@@ -20,7 +20,7 @@ export default function LoginForm() {
       .post("http://localhost:3000/users/login", userData)
       .then((response) => {
         localStorage.setItem('token', response.data.token);
-        setMessage("Connexion réussi !");
+        setMessage("Connexion réussi ! votre token est : " + response.data.token);
       })
       .catch((error) => {
         setMessage(error.response.data.message);
@@ -34,8 +34,8 @@ export default function LoginForm() {
           <img
             className="myimg"
             src={login}
-            width="400px"
-            height="400px"
+            width="100px"
+            height="100px"
             alt="login_image"
           ></img>{" "}
         </div>
