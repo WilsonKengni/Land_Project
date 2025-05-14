@@ -41,7 +41,7 @@ const addTitreFoncier = async (req, res) => {
 
 const getAllTitreFoncier = async (req, res) => {
   try {
-    const result = titreFoncierModel.getAll();
+    const result = await titreFoncierModel.getAll();
     res.status(201).json(result.rows);
   } catch (error) {
     res.status(500).json({ Error: error.message });
@@ -50,7 +50,7 @@ const getAllTitreFoncier = async (req, res) => {
 
 const getTitreFoncierByNum = async (req, res) => {
   try {
-    const numero_titre = req.params.Num;
+    const { numero_titre } = req.body;
     const result = await titreFoncierModel.getByNum(numero_titre);
     res.status(201).json(result.rows[0]);
   } catch (error) {

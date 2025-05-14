@@ -29,7 +29,7 @@ const db_init = async () => {
   }
   //creation de la table historique
   try {
-    const query0 = `CREATE TABLE historique_titre_foncier(
+    const query0 = `CREATE TABLE IF NOT EXISTS historique_titre_foncier(
         id SERIAL PRIMARY KEY,
         titre_id INTEGER NOT NULL REFERENCES titre_foncier(id) ON DELETE CASCADE,
         date_transaction DATE NOT NULL DEFAULT CURRENT_DATE,

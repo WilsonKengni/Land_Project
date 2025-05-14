@@ -3,7 +3,7 @@ const express = require('express');
 const router = express.Router();
 
 router.get('/titreFoncier', titreFoncierController.getAllTitreFoncier);
-router.get('/titreFoncier/:Num', titreFoncierController.getTitreFoncierByNum);
+router.get('/titreFoncierByNum', titreFoncierController.getTitreFoncierByNum);
 router.post('/titreFoncier', titreFoncierController.addTitreFoncier);
 
 module.exports = router;
