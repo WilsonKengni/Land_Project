@@ -25,7 +25,10 @@ const db_init = async () => {
     await pool.query(query);
     console.log("Titre foncier cree avec succes..");
   } catch (error) {
-    console.log("Erreur :", error.message);
+    console.log(
+      "Erreur lors de la création de la table titre_foncier :",
+      error.message
+    );
   }
   //creation de la table historique
   try {
@@ -42,7 +45,33 @@ const db_init = async () => {
     await pool.query(query0);
     console.log("table historique créer avec succès...");
   } catch (error) {
-    console.log("Erreur: ", error.message);
+    console.log(
+      "Erreur lors de la création de la table historique_titre_foncier: ",
+      error.message
+    );
+  }
+
+  //création des notaires
+  try {
+    const query1 = `CREATE TABLE IF NOT EXISTS notaires(
+    id SERIAL PRIMARY KEY,
+    nom VARCHAR(255) NOT NULL,
+    cabinet VARCHAR(255) NOT NULL,
+    adresse VARCHAR(255) NOT NULL,
+    telephone VARCHAR(100) NOT NULL,
+    email VARCHAR(127) UNIQUE NOT NULL,
+    specialite TEXT NOT NULL,
+    numero_licence TEXT NOT NULL,
+    langues TEXT NOT NULL,
+    quartier VARCHAR(255) NOT NULL)`;
+
+    await pool.query(query1);
+    console.log("Table notaires crée avec succès");
+  } catch (error) {
+    console.log(
+      "Erreur lors de la création de la table notaires : ",
+      error.message
+    );
   }
 };
 
