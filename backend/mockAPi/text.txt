@@ -29,3 +29,6 @@
         "date_creation": "2025-05-11T23:00:00.000Z",
         "statut": "valide"
     },
+
+
+    CREATE TABLE test( id SERIAL PRIMARY KEY,  name VARCHAR(255));

@@ -1,9 +1,7 @@
 const pool = require("../config/db");
 
 const add = async (
-  id,
   titre_id,
-  date_transaction,
   type_transaction,
   ancien_proprietaire,
   nouveau_proprietaire,
