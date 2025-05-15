@@ -36,4 +36,4 @@ const getById = async (id) => {
 }
 
 
-module.exports = { add, };
+module.exports = { add, getById};

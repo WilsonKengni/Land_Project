@@ -27,4 +27,14 @@ const NewHistorique = async (req, res) => {
     
 };
 
-module.exports = { NewHistorique };
+const getHistoriqueById = async (req, res) => {
+    const id = req.params.id;
+    try {
+        const result = await historiqueModel.getById(id);
+        res.status(201).json( result.rows[0]);
+    } catch (error) {
+        res.json(500).json({ Error : error.message });
+    }
+}
+
+module.exports = { NewHistorique, getHistoriqueById };
