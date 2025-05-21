@@ -1,30 +1,40 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import axios from 'axios';
 import bootstrap from "bootstrap/dist/css/bootstrap.min.css";
 import profile00 from '../images/profile00.gif';
-import login from '../images/login.jpg';
+
 
 const SignUpForm = function(){
-  const [user, setUser] = useState({
-    name : "",
-    surname : "",
-    e_mail : "",
-    password : ""
-  });
-
+  const [name, setName ] = useState('');
+  const [surname, setSurname ] = useState();
+  const [e_mail, setE_mail] = useState('');
+  const [password, setPassword ] = useState('');
   const [message, setMessage]= useState("");
+
+  const userData = {
+    name: name,
+    surname: surname,
+    e_mail: e_mail,
+    password: password
+  }
+
 
   const submitForm = async (e) => {
     e.preventDefault();
-    try {
-      const response = await axios.post('http://localhost:3000/users/userAccount', {user})
-      setMessage("Utilisateur cree avec succes...");
-    } catch (error) {
-      setMessage(error.message);
-    }
+      axios
+      .post("http://localhost:3000/users/userAccount", userData)
+      .then((response) => {
+        setMessage("Création d'un compte avec succès...");
+      })
+      .catch((error) => {
+        setMessage(error.response.data.message);
+      });
+  
   };
+
+ 
 
   return (
     <>
@@ -38,24 +48,23 @@ const SignUpForm = function(){
     <form  className="mt-3" onSubmit={submitForm}>
         <div>
           <label> nom   </label>
-          <input type="text"  class = "form-control" value={user.name} onChange={(e) => setUser(e.target.value)}/>
+          <input type="text"  class = "form-control" value={name} onChange={(e) => setName(e.target.value)}/>
         </div>
         <div>
           <label> prenom   </label>
-          <input type="text"  class = "form-control" value={user.surname} onChange={(e) => setUser(e.target.value)}/>
+          <input type="text"  class = "form-control" value={surname} onChange={(e) => setSurname(e.target.value)}/>
         </div>
         <div>
           <label> e_mail   </label>
-          <input type="email" class = "form-control" value={user.e_mail} onChange={(e) => setUser(e.target.value)}/>
+          <input type="email" class = "form-control" value={e_mail} onChange={(e) => setE_mail(e.target.value)}/>
         </div>
         <div>
           <label> mot de passe   </label>
-          <input type="password"  class = "form-control" value={user.password} onChange={(e) => setUser(e.target.value)}/>
+          <input type="password"  class = "form-control" value={password} onChange={(e) => setPassword(e.target.value)}/>
         </div>
         {message && <div className="alert alert-primary"> {message} </div>}
         <div className="mt-3 myContainer">
-          <button className="btn" type = 'reset'> Effacer </button>
-          <button className="btn" type = 'submit'>Envoyer</button>
+          <button className="btn" type = 'submit' >Envoyer</button>
         </div>
         
       </form>

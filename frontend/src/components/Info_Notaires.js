@@ -15,16 +15,17 @@ function InfoNotaire (){
                     <img src={profile00} width="150px" height= "150px" /> <br></br>  
                     <h2> { notaire.nom} </h2>      
             </center>
-            <div className=" container border shadow GeometreCont">
+            <div className=" container border shadow NotaireCont">
                 <ul>
+                    
                     <li><b> Cabinet : </b> { notaire.cabinet } </li>
                     <li><b> Adresse : </b> { notaire.adresse } </li>
                     <li><b> email :</b> { notaire.email } </li>
                     <li><b> Telephone : </b> { notaire.telephone } </li>
                     <li><b> Specialite :</b> { notaire.specialite } </li>
-                    <li><b> Numero_insee :</b> { notaire.numero_insee } </li>
-                    <li><b> Langues : </b> { notaire.langues.map( langue => ( <> "{langue}"</>)) }</li>
-                    <li><b> Villes deservies : </b> { notaire.villes_deservies.map( ville => ( <> "{ ville }"  </>)) } </li>
+                    <li><b> Numero_insee :</b> { notaire.numero_licence } </li>
+                    <li><b> Langues : </b> { notaire.langues }</li>
+                    
                 </ul>
             </div>
         

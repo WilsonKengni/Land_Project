@@ -36,9 +36,9 @@ const add = async (
   return result;
 };
 
-const getByNeighborhood = async (quartier) => {
-  const query = `SELECT * FROM notaires WHERE quartier = $1`;
-  const result = await pool.query(query, [quartier]);
+const getByNeighborhood = async () => {
+  const query = `SELECT * FROM notaires `;
+  const result = await pool.query(query, []);
   return result;
 }
 

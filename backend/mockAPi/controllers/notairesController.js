@@ -33,10 +33,10 @@ const NewNotaire = async (req, res) => {
 };
 
 const getNotaireByNeighborhood = async (req, res) => {
-    const { quartier } = req.body;
+    
     try {
-        const result = await notairesModel.getByNeighborhood(quartier);
-        res.status(201).json( result.rows[0]);
+        const result = await notairesModel.getByNeighborhood();
+        res.status(201).json( result.rows);
     } catch (error) {
         res.status(500).json({ Error: error.message });
     }

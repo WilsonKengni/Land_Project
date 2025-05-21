@@ -1,3 +1,24 @@
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+      monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    outline: none
+  }
+
 .imgContainer
 {
     display: flex;
@@ -22,6 +43,8 @@
 .container
 {
     max-width: 550px !important;
+    justify-content: center;
+
     
 }
 
@@ -38,8 +61,7 @@
 .myContainer 
 {
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+    flex-direction: row-reverse;
 }
 
 .home_div_container 
@@ -75,29 +97,29 @@
     background-color: rgb(48, 47, 47);
 }
 
-ul {
-    justify-content: center;
-    align-items: center;
-    display:inline;
-}
+/* Debut de la personnalisation des notaires*/
 
-li {
-    
-    list-style: none;
-    color: rgb(8, 8, 8);
-    justify-content: center;
-    align-items: center;
-    padding: 10px;
-}
 .NotaireCont {
     display: flex;
     flex-direction: row;
 
 }
 
-.NotaireCont li {
-    display: flex;
+
+
+.NotaireCont ul {
+    list-style: none;
+    padding: 10px;
     flex-direction: row;
+}
+
+
+.NotaireCont li {
+    list-style: none;
+    color: rgb(8, 8, 8);
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
 }
 
 .NotaireCont:hover{
@@ -111,4 +133,239 @@ li {
 
 .GeometreCont {
     border-radius: 20px;
+}
+
+.GeometreCont ul {
+    list-style: none;
+    padding: 10px;
+    flex-direction: row;
+}
+
+.GeometreCont li {
+    list-style: none;
+    color: rgb(8, 8, 8);
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+/* Fin de la personalisation des notaires*/
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin:  0;
+}
+
+a {
+    text-decoration: none;
+}
+
+.main {
+    min-height: 200vh;
+    padding: 9rem 0.5rem 1rem ;
+}
+
+h1, p {
+    margin-bottom: 1rem;
+}
+
+
+/* Debut de la navbar*/
+
+.navbar {
+    display: flex;
+    max-width: 550px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    position: fixed;
+    width: 100%;
+    min-height: 75px;
+    background: transparent;
+    color: rgb(0, 0, 0);
+    
+
+}
+
+
+.navbar_links {
+    display: flex;
+
+}
+
+.navbar_link {
+    padding: 0 0.3rem;
+    color: inherit;
+}
+
+
+.navbar_burger {
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    color: inherit;
+    border: none;
+    
+    
+}
+
+@media screen and (max-width: 767px) {
+
+       /*creation du menu fenetre de la navbar */
+    
+    .navbar_links{
+        flex-direction: column;
+        justify-content: center ;
+        align-items: center;
+        position: fixed;
+        left : -100vw;
+        bottom: 0;
+        width: 0;
+        height: 100vh;
+        padding: 2rem;
+        visibility: hidden;
+        background-color: rgb(255, 252, 252);
+        transition: all .8s ease-out;
+    }
+
+       /* personnalisation de la liste */
+
+    .show_nav .navbar_links {
+        left : 0;
+        width: 70vw;
+        visibility: visible;
+    }
+
+           /*creation des petites barres en dessous de chaque item */
+    .navbar_items::after {
+        content: "";
+        display: block;
+        margin: 0 ;
+        width: 3vw auto;
+        height: 1px;
+        justify-content: left;
+        background: rgb(228, 190, 190);
+    }
+    
+    /*.navbar_items:last-child:after {
+        display: none;
+    }*/
+
+       /* personnalisarion des li */
+
+    .navbar_link {
+        display: block;
+        padding: 0.8rem;
+        font-size: 3vw;
+        width: 100%;
+    }
+
+           /* personnation du boutton */
+
+    .navbar_burger {
+        display: block;
+        position: fixed;
+        top: 1rem;
+        left: 1rem;
+        
+
+    }
+
+    .navbar_burger:hover{
+        cursor: pointer;
+        
+    }
+
+    /* Creation des 3 barres du burger */
+
+    .burger_bar,
+    .burger_bar::before,
+    .burger_bar::after {
+        display: block;
+        width: 40px;
+        height: 3px;
+        position: relative;
+        border-radius: 3px;
+        background: rgb(0, 0, 0);
+        transition-duration: 0.5s;
+    }
+    .burger_bar::before,
+    .burger_bar::after {
+        content: "";
+        position: absolute;
+        left: 0;
+    }
+    .burger_bar::before {
+        transform: translateY(-12px);
+    }
+    
+    .burger_bar::after {
+        transform: translateY(12px);
+    }
+
+    /* effets de croix sur le burger */
+
+    .show_nav .burger_bar::before {
+        transform: rotate(45deg);
+    }
+
+    .show_nav .burger_bar::after {
+        transform: rotate(-45deg);
+    }
+
+    .show_nav .burger_bar{
+        width: 0;
+        background: transparent;
+    }
+
+    /* effets sur les nav items */
+
+    .navbar_items {
+        transform: translateY(100vh);
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+
+    }
+    .navbar_items:hover{
+        background-color: rgb(67, 133, 133);
+
+    }
+    .show_nav .navbar_items {left: 100vw;
+        transform: translateY(0);
+    }
+
+    .show_nav .slideInDown-1 {
+        transition: all 1s ease-out;
+    }
+    .show_nav .slideInDown-2 {
+        transition: all 1.1s ease-out;
+    }
+    .show_nav .slideInDown-3 {
+        transition: all 1.2s ease-out;
+    }
+    .show_nav .slideInDown-4 {
+        transition: all 1.3s ease-out;
+    }
+    .show_nav .slideInDown-5 {
+        transition: all 1.4s ease-out;
+    }
+
+    
+}
+
+/* Fin de la navbar */
+
+.searchBar {
+    padding: 3rem;
+}
+
+.HomePage-ul {
+    display: flex;
+    flex-direction: row ;
+    justify-content: space-between;
+    padding : 10px;
+    margin-left: 20px;
+    margin-right: 20px;
 }
