@@ -1,0 +1,34 @@
+ 'TF1123456',
+      'Ngono Claire',
+      '1985-07-12',
+      '102345678',
+      'Quartier Essos, Yaoundé',
+      500.75,
+      'Essos, Yaoundé',
+      'Centre',
+      'Mfoundi',
+      'Yaoundé 1er',
+      11.5175,
+      3.848
+
+      ------------------------------------------------------
+     { "id": 1,
+        "numero_titre": "TF1123456",
+        "nom_proprietaire": "Ngono Claire",
+        "date_naissance": "1985-07-11T23:00:00.000Z",
+        "cni_proprietaire": "102345678",
+        "adresse_proprietaire": "Quartier Essos, Yaoundé",
+        "superficie": "500.75",
+        "localisation": "Essos, Yaoundé",
+        "region": "Centre",
+        "departement": "Mfoundi",
+        "arrondissement": "Yaoundé 1er",
+        "latitude": "11.517500",
+        "longitude": "3.848000",
+        "reference_cadastrale": null,
+        "date_creation": "2025-05-11T23:00:00.000Z",
+        "statut": "valide"
+    },
+
+
+    CREATE TABLE test( id SERIAL PRIMARY KEY,  name VARCHAR(255));

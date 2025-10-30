@@ -1,0 +1,46 @@
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #f8f9fa;
+    overflow: hidden;
+}
+
+.map-section {
+    height: 50vh;
+    width: 100%;
+}
+
+.info-section {
+    background-color: white;
+    border-top-left-radius: 1.5rem;
+    border-top-right-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    overflow-y: auto;
+    flex: 1;
+}
+
+.info-section h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+/* STYLE POUR DESKTOP*/
+
+@media (min-width: 768px) {
+    .map-section {
+       height: 60vh; 
+    }
+
+    .info-section {
+        margin: auto;
+        max-width: 700px;
+        border-radius: 1rem;
+        box-shadow: 0 0 15px rgba(0,0,0,0.15);;
+    }
+
+    .info-section h3 {
+        font-size: 1.7rem;
+    }
+}

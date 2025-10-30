@@ -1,0 +1,5 @@
+#ignore all .env file
+*.env
+
+#igonre all fiel or directory named node_modules
+node_modules/
