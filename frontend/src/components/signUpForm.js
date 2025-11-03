@@ -34,6 +34,8 @@ const SignUpForm = function(){
   
   };
 
+  const handleClick = useNavigate();
+
  
 
   return (
@@ -64,7 +66,7 @@ const SignUpForm = function(){
         </div>
         {message && <div className="alert alert-primary"> {message} </div>}
         <div className="mt-3 myContainer">
-          <button className="btn" type = 'submit' >Envoyer</button>
+          <button className="btn" type = 'submit' onClick={ () => handleClick('/HomePage') } >Envoyer</button>
         </div>
         
       </form>

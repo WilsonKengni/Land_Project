@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter, Routes, Route, Switch } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ReactDOM from "react-dom/client";
 import LoginForm from "./components/loginForm.js";
 import SignUpForm from "./components/signUpForm.js";
@@ -19,7 +19,7 @@ export default function App() {
     <>
     <BrowserRouter>
       <Routes>
-        <Switch>
+      
         <Route path="/" element = { <Home />} />
         <Route path="/SignUp" element = { <SignUpForm/>}/>
         <Route path="/Login" element = { <LoginForm />}/>
@@ -31,7 +31,7 @@ export default function App() {
         <Route path="/HomePage" element = { <HomePage /> } />
         <Route path="/LandSend" element = { <SendLandPost />} />
         <Route path="/InfoTerrain" element = { < InfoTerrain />} />
-        </Switch>
+        
 
       </Routes>
     </BrowserRouter>
